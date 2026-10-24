@@ -27,6 +27,7 @@ mod build_flavor;
 mod control_server;
 mod crash_report;
 mod diagnostic_state;
+mod tm_kanal;
 mod launch_guard;
 mod launch_profile;
 #[cfg(target_os = "macos")]
