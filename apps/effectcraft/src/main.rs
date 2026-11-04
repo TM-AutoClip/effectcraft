@@ -27,6 +27,7 @@ mod build_flavor;
 mod control_server;
 mod crash_report;
 mod diagnostic_state;
+mod tm;
 mod tm_kanal;
 mod launch_guard;
 mod launch_profile;
@@ -373,6 +374,8 @@ fn run_desktop(reporter: &crash_report::Shutdown, arguments: &[std::ffi::OsStrin
             std::process::exit(1);
         }
     };
+    // TM AutoClip yerel yaması: verilen oturum geçersizse ileti + çıkış 3 (oturum yoksa serbest açılış).
+    tm::kapi();
     // The session log lives in the settings folder (`Logs/effectcraft.log`, the previous two runs
     // kept): a launch from the Dock or a menu has no terminal. Opened after the arguments, so
     // `--version` leaves no file behind; records logged until now are written to it first.
